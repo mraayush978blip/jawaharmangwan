@@ -414,3 +414,18 @@ footer small{opacity:.7}
   .info h3{padding:.5rem .8rem;font-size:11pt}
   #biodata .head h2{font-size:14pt}
 }
+
+/* ---------- countdown ---------- */
+.announce a{column-gap:.9rem;row-gap:.4rem}
+.cd{display:inline-flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums}
+.cd .u{display:inline-flex;flex-direction:column;align-items:center;min-width:2.4rem;background:rgba(0,0,0,.28);border:1px solid rgba(255,200,61,.35);border-radius:7px;padding:.12rem .3rem .08rem;line-height:1.05}
+.cd .u b{font-size:1rem;color:#fff;font-weight:800;font-family:"Poppins","Noto Sans Devanagari",sans-serif}
+.cd .u small{font-size:.58rem;color:var(--gold);font-weight:700}
+.cd i{font-style:normal;color:var(--gold);font-weight:800}
+.cd.live{background:var(--gold);color:#5a1d00;border-radius:999px;padding:.1rem .8rem;font-weight:800}
+@media (max-width:900px){
+  .announce a{flex-wrap:wrap;padding:.5rem .8rem .55rem}
+  .announce .short{flex-basis:100%;justify-content:center}
+  .cd .u{min-width:2.15rem}
+  .cd .u b{font-size:.92rem}
+}

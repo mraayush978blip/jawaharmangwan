@@ -62,3 +62,25 @@ if (items.length) {
 }
 
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+// countdown
+document.querySelectorAll('[data-countdown]').forEach(el => {
+  const target = new Date(el.dataset.countdown).getTime();
+  const end = target + 5 * 3600 * 1000;
+  const set = (sel, v) => { el.querySelector(sel).textContent = String(v).padStart(2, '0'); };
+  const tick = () => {
+    const now = Date.now(), diff = target - now;
+    if (diff <= 0) {
+      clearInterval(timer);
+      if (now < end) { el.className = 'cd live'; el.textContent = 'कार्यक्रम आज — अभी जारी है'; }
+      else el.remove();
+      return;
+    }
+    set('[data-d]', Math.floor(diff / 864e5));
+    set('[data-h]', Math.floor(diff / 36e5) % 24);
+    set('[data-m]', Math.floor(diff / 6e4) % 60);
+    set('[data-s]', Math.floor(diff / 1e3) % 60);
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+});

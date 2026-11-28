@@ -84,3 +84,13 @@ document.querySelectorAll('[data-countdown]').forEach(el => {
   const timer = setInterval(tick, 1000);
   tick();
 });
+
+// youtube click-to-load
+document.querySelectorAll('.yt-facade').forEach(btn => btn.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1&rel=0';
+  f.title = 'YouTube video';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  f.allowFullscreen = true;
+  btn.replaceWith(f);
+}));
